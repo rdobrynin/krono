@@ -1,2 +1,1 @@
-# time-stack
-Time tracker app
+# INSTRUCTION
