@@ -1,9 +1,10 @@
 services:
   backend:
-    container_name: time-stack-api
+    container_name: backend-time-stack
     restart: unless-stopped
     build:
       context: ./backend
+      dockerfile: Dockerfile
     env_file: ./backend/.env
     volumes:
       - .:/usr/src/app
@@ -12,22 +13,20 @@ services:
     depends_on:
       - postgres
       - redis
-    networks:
-      - backend
     ports:
       - '9000:9000'
-      # debugging port
       - '9229:9229'
+    networks:
+      - app
+
   postgres:
     image: postgres:16
-    container_name: time-stack-db
+    container_name: database-time-stack
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres
       PGDATA: /var/lib/postgresql/data/pgdata
-    networks:
-      - backend
     ports:
       - "5430:5432"
     volumes:
@@ -56,17 +55,19 @@ services:
     restart: unless-stopped
     tty: true
     stdin_open: true
+    networks:
+      - app
 
   redis:
     container_name: redis
     image: redis:6.0.9-alpine
     restart: always # maybe we should change this to not delete the cache
-    networks:
-      - backend
     ports:
       - '6379:6379'
     volumes:
       - redis:/data
+    networks:
+      - app
 
   redis-commander:
     container_name: redis-commander
@@ -74,10 +75,12 @@ services:
     image: ghcr.io/joeferner/redis-commander:latest
     environment:
       - REDIS_HOSTS=local:redis:6379
-    networks:
-      - backend
     ports:
       - '8081:8081'
+    depends_on:
+      - redis
+    networks:
+      - app
 
   mailhog:
     image: mailhog/mailhog
@@ -85,7 +88,7 @@ services:
     container_name: mailhog
     command: [ "-storage=maildir", "-maildir-path=/maildir" ]
     networks:
-      - backend
+      - app
     ports:
       - "1025:1025"
       - "8025:8025"
@@ -97,8 +100,10 @@ volumes:
     driver: local
   redis:
     driver: local
+  npm_cache:
+  node_modules:
 
 networks:
-  backend:
+  app:
     driver: bridge
 

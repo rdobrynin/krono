@@ -36,8 +36,8 @@ async function bootstrap() {
   // app.useGlobalInterceptors(new LoggerErrorInterceptor());
 
   const config = new DocumentBuilder()
-    .setTitle('Sosei Web Scraper API')
-    .setDescription('Web Scraper API for third-party services')
+    .setTitle('Time Stack API')
+    .setDescription('Time Stack Scraper API')
     .setVersion('1.0')
     .build();
 
