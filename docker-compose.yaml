@@ -1,6 +1,6 @@
 services:
   backend:
-    container_name: backend-time-stack
+    container_name: time-stack-backend
     restart: unless-stopped
     build:
       context: ./backend
@@ -21,7 +21,7 @@ services:
 
   postgres:
     image: postgres:16
-    container_name: database-time-stack
+    container_name: time-stack-database
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -59,7 +59,7 @@ services:
       - app
 
   redis:
-    container_name: redis
+    container_name: time-stack-redis
     image: redis:6.0.9-alpine
     restart: always # maybe we should change this to not delete the cache
     ports:
@@ -70,7 +70,7 @@ services:
       - app
 
   redis-commander:
-    container_name: redis-commander
+    container_name: time-stack-redis-commander
     hostname: redis-commander
     image: ghcr.io/joeferner/redis-commander:latest
     environment:
@@ -84,8 +84,8 @@ services:
 
   mailhog:
     image: mailhog/mailhog
+    container_name: time-stack-redis-mailhog
     restart: always
-    container_name: mailhog
     command: [ "-storage=maildir", "-maildir-path=/maildir" ]
     networks:
       - app
