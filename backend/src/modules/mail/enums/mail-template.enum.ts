@@ -1,0 +1,6 @@
+export enum MailTemplateEnum {
+  RESET_PASSWORD = 'RESET_PASSWORD',
+  FORGOT_PASSWORD = 'FORGOT_PASSWORD',
+  WELCOME = 'WELCOME',
+  INVITE = 'INVITE',
+}

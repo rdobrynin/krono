@@ -1,0 +1,107 @@
+services:
+  backend:
+    container_name: backend-time-stack
+    restart: unless-stopped
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file: ./backend/.env
+    volumes:
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
+    command: yarn start:dev
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - '9000:9000'
+      - '9229:9229'
+    networks:
+      - app
+
+  postgres:
+    image: postgres:16
+    container_name: database-time-stack
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5430:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data/pgdata
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    command: >
+      postgres -c max_connections=1000
+               -c shared_buffers=256MB
+               -c effective_cache_size=768MB
+               -c maintenance_work_mem=64MB
+               -c checkpoint_completion_target=0.7
+               -c wal_buffers=16MB
+               -c default_statistics_target=100
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d postgres" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    networks:
+      - app
+
+  redis:
+    container_name: redis
+    image: redis:6.0.9-alpine
+    restart: always # maybe we should change this to not delete the cache
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis:/data
+    networks:
+      - app
+
+  redis-commander:
+    container_name: redis-commander
+    hostname: redis-commander
+    image: ghcr.io/joeferner/redis-commander:latest
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - '8081:8081'
+    depends_on:
+      - redis
+    networks:
+      - app
+
+  mailhog:
+    image: mailhog/mailhog
+    restart: always
+    container_name: mailhog
+    command: [ "-storage=maildir", "-maildir-path=/maildir" ]
+    networks:
+      - app
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    volumes:
+      - ./volumes/mailhog/volume:/maildir
+
+volumes:
+  pgdata:
+    driver: local
+  redis:
+    driver: local
+
+networks:
+  app:
+    driver: bridge
+
