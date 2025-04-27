@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     env_file: ./backend/.env
     volumes:
-      - .:/usr/src/app
+      - ./backend:/usr/src/app
       - /usr/src/app/node_modules
     command: yarn start:dev
     depends_on:
@@ -100,8 +100,6 @@ volumes:
     driver: local
   redis:
     driver: local
-  npm_cache:
-  node_modules:
 
 networks:
   app:

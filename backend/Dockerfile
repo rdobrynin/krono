@@ -1,17 +1,19 @@
-FROM node:20.9.0 AS production
+FROM node:23-alpine
 
-ARG NODE_ENV=production
-ENV NODE_ENV=${NODE_ENV}
+WORKDIR /usr/src/app
 
-WORKDIR /usr/src/api
+# Copy package files and install dependencies
+COPY yarn.lock package.json ./
 
-COPY package.json .
-COPY yarn.lock .
+RUN yarn install
+RUN yarn global add @nestjs/cli@11.0.0
 
-RUN yarn install --production=true
+# Copy the entire source code
+COPY . /usr/src/app
 
-COPY . .
+#RUN yarn build
 
-RUN yarn build
+EXPOSE 9000
 
-CMD ["sh", "-c", "yarn start:prod"]
+# Use nodemon to watch for file changes
+CMD [ "node", "dist/src/main" ]
