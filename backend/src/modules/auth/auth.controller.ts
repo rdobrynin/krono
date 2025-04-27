@@ -23,7 +23,7 @@ import { SetPasswordDto } from './dto/set-password.dto';
 import { VerifyTokenDto } from './dto/verify-token.dto';
 import { AccessTokenGuard } from './guards/accessToken.guard';
 import { RefreshTokenGuard } from './guards/refreshToken.guard';
-import { Serialize } from '../../../common/interseptors/serialize.interceptor';
+import { Serialize } from '../../common/interseptors/serialize.interceptor';
 
 @ApiTags('Auth')
 @Controller('auth')

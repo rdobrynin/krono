@@ -2,12 +2,12 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 import { RoleEnum } from '../enums/role.enum';
 import { IUserEntity } from '../interfaces/IUserEntity';
-import { AbstractDto } from '../../../../common/dto/abstract.dto';
+import { AbstractDto } from '../../../common/dto/abstract.dto';
 import {
   ApiEnumProperty,
   BooleanProperty,
   ObjectPropertyOptional,
-} from '../../../../common/decorators/property.decorators';
+} from '../../../common/decorators/property.decorators';
 import { MemberDto } from '../../member/dto/member.dto';
 
 export class UserDto extends AbstractDto {

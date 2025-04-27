@@ -4,7 +4,7 @@ import {
   EnumField,
   EnumFieldOptional,
   StringFieldOptional,
-} from '../../../../common/decorators/field.decorators';
+} from '../../../common/decorators/field.decorators';
 import { RoleEnum } from '../../member/enums/role.enum';
 import { MailTemplateEnum } from '../enums/mail-template.enum';
 

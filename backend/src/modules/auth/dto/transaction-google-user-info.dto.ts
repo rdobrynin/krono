@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 
-import { BooleanProperty } from '../../../../common/decorators/property.decorators';
+import { BooleanProperty } from '../../../common/decorators/property.decorators';
 
 export class TransactionGoogleUserInfoDto {
   @ApiProperty()

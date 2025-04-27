@@ -2,7 +2,7 @@ import { RoleEnum } from '../enums/role.enum';
 import {
   UUIDField,
   EnumField,
-} from '../../../../common/decorators/field.decorators';
+} from '../../../common/decorators/field.decorators';
 
 export class AddMemberDto {
   @UUIDField()

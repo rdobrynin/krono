@@ -1,10 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
 
-import { Nullable } from '../../../../common/boilerplate.polyfill';
+import { Nullable } from '../../../common/boilerplate.polyfill';
 import {
   ApiEnumProperty,
   UUIDProperty,
-} from '../../../../common/decorators/property.decorators';
+} from '../../../common/decorators/property.decorators';
 import { RoleEnum } from '../enums/role.enum';
 
 export class MemberProfileDto {

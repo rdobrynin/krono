@@ -1,4 +1,4 @@
-import { IsPassword } from '../../../../common/decorators/validators.decorators';
+import { IsPassword } from '../../../common/decorators/validators.decorators';
 
 export class ChangePasswordDto {
   @IsPassword()

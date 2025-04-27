@@ -1,8 +1,8 @@
 import {
   ApiEnumProperty,
   ObjectProperty,
-} from '../../../../common/decorators/property.decorators';
-import { AbstractDto } from '../../../../common/dto/abstract.dto';
+} from '../../../common/decorators/property.decorators';
+import { AbstractDto } from '../../../common/dto/abstract.dto';
 import { UserDto } from '../../user/dto/user.dto';
 import { RoleEnum } from '../enums/role.enum';
 import { StatusEnum } from '../enums/status.enum';

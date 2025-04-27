@@ -3,8 +3,8 @@ import { IsEmail } from 'class-validator';
 import {
   StringField,
   StringFieldOptional,
-} from '../../../../common/decorators/field.decorators';
-import { IsPassword } from '../../../../common/decorators/validators.decorators';
+} from '../../../common/decorators/field.decorators';
+import { IsPassword } from '../../../common/decorators/validators.decorators';
 
 export class CreateUserDto {
   @StringField()

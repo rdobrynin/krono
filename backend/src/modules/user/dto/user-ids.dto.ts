@@ -1,4 +1,4 @@
-import { UUIDField } from '../../../../common/decorators/field.decorators';
+import { UUIDField } from '../../../common/decorators/field.decorators';
 
 export class UserIdsDto {
   @UUIDField({ each: true })

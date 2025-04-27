@@ -1,0 +1,97 @@
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width,initial-scale=1' />
+  <meta name='x-apple-disable-message-reformatting' />
+  <link rel='preconnect' href='https://fonts.googleapis.com' />
+  <link rel='preconnect' href='https://fonts.googleapis.com' />
+  <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin='' />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+  <title>Invitation</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style>
+    table, td, div, h1, p {font-family: 'Open Sans', sans-serif;}
+
+
+  </style>
+</head>
+<body style='margin:0'>
+<table
+  role='presentation'
+  style='width:100%;border-collapse:collapse;border:0;border-spacing:0;background:#ffffff;'
+>
+  <tbody>
+  <tr>
+    <td style='text-align: center; padding-top: 50px;'>
+
+      <svg width="131" height="15" viewBox="0 0 131 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0.24 15V0.899999H9.14V2.28H1.84V7.16H8.72V8.54H1.84V13.62H9.14V15H0.24ZM16.1634 15L10.0034 0.899999H11.7634L16.9434 12.92L22.1034 0.899999H23.8234L17.6434 15H16.1634ZM25.5525 15V0.899999H34.4525V2.28H27.1525V7.16H34.0325V8.54H27.1525V13.62H34.4525V15H25.5525ZM37.2127 15V0.899999H38.4927L46.9927 12.24V0.899999H48.5127V15H47.2727L38.7527 3.62V15H37.2127ZM55.4773 15V2.32H50.3573V0.899999H62.2573V2.32H57.1373V15H55.4773ZM69.1853 15V0.899999H74.7653C76.2853 0.899999 77.4453 1.26667 78.2453 2C79.0586 2.73333 79.4653 3.78 79.4653 5.14C79.4653 6.48667 79.0586 7.53333 78.2453 8.28C77.4453 9.01333 76.2853 9.38 74.7653 9.38H70.8253V15H69.1853ZM70.8253 8H74.5653C76.752 8 77.8453 7.04667 77.8453 5.14C77.8453 3.22 76.752 2.26 74.5653 2.26H70.8253V8ZM79.0558 15L85.2758 0.899999H86.6758L92.8958 15H91.1958L89.6358 11.4H82.2958L80.7558 15H79.0558ZM85.9558 2.82L82.8958 10.02H89.0558L85.9958 2.82H85.9558ZM94.9861 15V0.899999H96.2661L104.766 12.24V0.899999H106.286V15H105.046L96.5261 3.62V15H94.9861ZM109.791 15V0.899999H118.691V2.28H111.391V7.16H118.271V8.54H111.391V13.62H118.691V15H109.791ZM121.451 15V0.899999H123.091V13.56H130.271V15H121.451Z" fill="#001054"/>
+      </svg>
+    </td>
+  </tr>
+  <tr>
+    <td style='padding:0;' align='center'>
+      <table
+        role='presentation'
+        style='width:650px;border-collapse:collapse;border:0px solid #cccccc;border-spacing:0;text-align:left;'
+      >
+        <tbody>
+        <tr>
+          <td style='padding:50px;'>
+            <table
+              role='presentation'
+              style='width:100%;border-collapse:collapse;border:0;border-spacing:0;'
+            >
+              <tbody><tr>
+                <td style='padding:0 0 36px 0;color:#153643;'>
+                  {{#if data.name}}
+                    <p
+                      style='margin:0 0 12px 0;font-size:16px;line-height:24px;'
+                    >Dear {{data.name}},</p>
+                  {{else}}
+                    <p
+                      style='margin:0 0 12px 0;font-size:16px;line-height:24px;'
+                    >Welcome,</p>
+                  {{/if}}
+
+                  <p style='line-height:1.5'>
+                  You have been successfully invited to Event Panel with role {{data.memberRole}}
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td style="text-align:center; padding-top: 50px">
+                  Here is your password. You can <a rel="noopener" target="_blank" href="{{frontEndBaseUrl}}/password_reset">reset the password</a> in any time. <br>
+                  <div style="padding: 40px 0; font-size: 24px">{{data.password}}</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="text-align:center;">
+                  <a rel="noopener" target="_blank" href="{{frontEndBaseUrl}}/auth/signIn" style="background-color:#5770d1;border-radius:28px;color:#ffffff;display:inline-block;font-size: 18px; font-family: Helvetica, Arial, sans-serif;font-weight:bold;line-height:50px;text-align:center;text-decoration:none;width:170px;-webkit-text-size-adjust:none; text-align:center;">Log In</a>
+                </td>
+              </tr>
+              <tr>
+                <td style='padding-top: 50px'>
+                  <p style='line-height:1.5'>
+                    – The Event Panel team
+                  </p>
+                </td>
+              </tr>
+              </tbody></table>
+          </td>
+        </tr>
+        </tbody></table>
+    </td>
+  </tr>
+  </tbody></table>
+
+</body>

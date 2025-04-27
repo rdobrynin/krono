@@ -7,8 +7,8 @@ import {
   OneToMany,
 } from 'typeorm';
 
-import { UseDto } from '../../../common/decorators/use-dto.decorators';
-import { AbstractEntity } from '../../../common/entites/abstract.entity';
+import { UseDto } from '../../common/decorators/use-dto.decorators';
+import { AbstractEntity } from '../../common/entites/abstract.entity';
 import { User } from '../user/user.entity';
 import { MemberDto } from './dto/member.dto';
 import { RoleEnum } from './enums/role.enum';

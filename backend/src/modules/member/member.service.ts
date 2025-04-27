@@ -5,9 +5,9 @@ import * as _ from 'lodash';
 import { Repository } from 'typeorm';
 import { Transactional } from 'typeorm-transactional';
 
-import { PageDto } from '../../../common/dto/page.dto';
-import { PageMetaDto } from '../../../common/dto/page-meta.dto';
-import { PageOptionsDto } from '../../../common/dto/page-options.dto';
+import { PageDto } from '../../common/dto/page.dto';
+import { PageMetaDto } from '../../common/dto/page-meta.dto';
+import { PageOptionsDto } from '../../common/dto/page-options.dto';
 import { RoleEnum } from '../user/enums/role.enum';
 import { UserNotFoundException } from '../user/exceptions/user-not-found-exception';
 import { User } from '../user/user.entity';

@@ -18,9 +18,9 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 
-import { ApiPaginatedResponse } from '../../../common/decorators/api-paginated-response.decorator';
-import { UUIDParam } from '../../../common/decorators/http.decorators';
-import { PageDto } from '../../../common/dto/page.dto';
+import { ApiPaginatedResponse } from '../../common/decorators/api-paginated-response.decorator';
+import { UUIDParam } from '../../common/decorators/http.decorators';
+import { PageDto } from '../../common/dto/page.dto';
 import { MemberRoles } from '../auth/decorstors/member-roles.decorator';
 import { MemberRoleGuard } from '../auth/guards/member-role.guard';
 import { GetSelf } from '../user/decorators/get-self.decorator';

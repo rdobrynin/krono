@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { isEmpty } from 'lodash';
 
-import { UserPayloadDto } from '../../../../common/dto/user.payload.dto';
+import { UserPayloadDto } from '../../../common/dto/user.payload.dto';
 
 @Injectable()
 export class RoleGuard implements CanActivate {

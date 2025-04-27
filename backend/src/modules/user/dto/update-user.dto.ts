@@ -1,6 +1,6 @@
 import { Length } from 'class-validator';
 
-import { StringFieldOptional } from '../../../../common/decorators/field.decorators';
+import { StringFieldOptional } from '../../../common/decorators/field.decorators';
 
 export class UpdateUserDto {
   @Length(3)

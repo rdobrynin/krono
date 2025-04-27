@@ -7,10 +7,10 @@ import { Repository } from 'typeorm';
 import { Transactional } from 'typeorm-transactional';
 import { v4 as uuidv4 } from 'uuid';
 
-import { PageDto } from '../../../common/dto/page.dto';
-import { PageMetaDto } from '../../../common/dto/page-meta.dto';
-import { PageOptionsDto } from '../../../common/dto/page-options.dto';
-import { GeneratorProvider } from '../../../common/providers/generator.provider';
+import { PageDto } from '../../common/dto/page.dto';
+import { PageMetaDto } from '../../common/dto/page-meta.dto';
+import { PageOptionsDto } from '../../common/dto/page-options.dto';
+import { GeneratorProvider } from '../../common/providers/generator.provider';
 import { MailPayloadDto } from '../mail/dto/mail.payload.dto';
 import { MailTemplateEnum } from '../mail/enums/mail-template.enum';
 import { MailService } from '../mail/mail.service';

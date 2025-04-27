@@ -1,5 +1,5 @@
 import type { UserDto } from 'src/modules/user/dto/user.dto';
-import { RoleEnum } from '../../src/modules/user/enums/role.enum';
+import { RoleEnum } from '../../modules/user/enums/role.enum';
 
 export class UserPayloadDto {
   constructor(

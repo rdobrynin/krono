@@ -3,7 +3,7 @@ import {
   EnumField,
   StringField,
   StringFieldOptional,
-} from '../../../../common/decorators/field.decorators';
+} from '../../../common/decorators/field.decorators';
 import { RoleEnum } from '../../member/enums/role.enum';
 
 export class UserInviteDto {

@@ -25,9 +25,9 @@ import { UserPageOptionDto } from './dto/user-page-option.dto';
 import { RoleEnum } from './enums/role.enum';
 import { User } from './user.entity';
 import { UserService } from './user.service';
-import { PageDto } from '../../../common/dto/page.dto';
-import { UUIDParam } from '../../../common/decorators/http.decorators';
-import { ApiPaginatedResponse } from '../../../common/decorators/api-paginated-response.decorator';
+import { PageDto } from '../../common/dto/page.dto';
+import { UUIDParam } from '../../common/decorators/http.decorators';
+import { ApiPaginatedResponse } from '../../common/decorators/api-paginated-response.decorator';
 
 @ApiBearerAuth('access-token')
 @ApiTags('Users')

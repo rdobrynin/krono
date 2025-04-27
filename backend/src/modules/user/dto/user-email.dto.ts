@@ -1,4 +1,4 @@
-import { EmailField } from '../../../../common/decorators/field.decorators';
+import { EmailField } from '../../../common/decorators/field.decorators';
 
 export class UserEmailDto {
   @EmailField()

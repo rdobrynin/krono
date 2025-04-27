@@ -2,8 +2,8 @@ import { Column, Entity, OneToMany } from 'typeorm';
 
 import { UserDto } from './dto/user.dto';
 import { RoleEnum } from './enums/role.enum';
-import { UseDto } from '../../../common/decorators/use-dto.decorators';
-import { AbstractEntity } from '../../../common/entites/abstract.entity';
+import { UseDto } from '../../common/decorators/use-dto.decorators';
+import { AbstractEntity } from '../../common/entites/abstract.entity';
 import { Member } from '../member/member.entity';
 
 @Entity()

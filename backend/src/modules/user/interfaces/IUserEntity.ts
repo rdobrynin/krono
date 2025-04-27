@@ -1,6 +1,6 @@
 import type { UserDto } from '../dto/user.dto';
 import type { RoleEnum } from '../enums/role.enum';
-import { IAbstractEntity } from '../../../../common/entites/abstract.entity';
+import { IAbstractEntity } from '../../../common/entites/abstract.entity';
 import { MemberDto } from '../../member/dto/member.dto';
 
 export interface IUserEntity extends IAbstractEntity<UserDto> {

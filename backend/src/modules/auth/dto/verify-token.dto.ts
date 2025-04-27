@@ -1,7 +1,7 @@
 import {
   EmailField,
   StringField,
-} from '../../../../common/decorators/field.decorators';
+} from '../../../common/decorators/field.decorators';
 
 export class VerifyTokenDto {
   @EmailField()
