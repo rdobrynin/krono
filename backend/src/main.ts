@@ -7,8 +7,14 @@ import RateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { Logger, LoggerErrorInterceptor } from 'nestjs-pino';
 import * as process from 'process';
+import {
+  initializeTransactionalContext,
+  patchTypeORMRepositoryWithBaseRepository,
+} from 'typeorm-transactional-cls-hooked';
 
 async function bootstrap() {
+  initializeTransactionalContext();
+  patchTypeORMRepositoryWithBaseRepository();
   const app = await NestFactory.create(AppModule, {
     cors: true,
     bufferLogs: true,

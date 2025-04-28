@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { CacheModule } from '@nestjs/cache-manager';
 import * as redisStore from 'cache-manager-redis-store';
+import { DataSource } from 'typeorm';
 import { LoggerModule } from 'nestjs-pino';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './modules/auth/auth.module';
@@ -9,6 +10,8 @@ import { UserModule } from './modules/user/user.module';
 import { MemberModule } from './modules/member/member.module';
 import { MailModule } from './modules/mail/mail.module';
 import { UploadModule } from './modules/upload/upload.module';
+import { addTransactionalDataSource } from 'typeorm-transactional';
+import { SnakeNamingStrategy } from 'typeorm-naming-strategies';
 @Module({
   imports: [
     CacheModule.registerAsync({
@@ -23,17 +26,32 @@ import { UploadModule } from './modules/upload/upload.module';
       }),
       inject: [ConfigService],
     }),
-    TypeOrmModule.forRoot({
-      type: 'postgres',
-      host: 'postgres',
-      port: 5432,
-      username: 'postgres',
-      password: 'postgres',
-      database: 'postgres',
-      entities: ['dist/**/modules/**/*.entity.js'],
-      migrations: ['dist/**/migrations/*.js'],
-      synchronize: true,
-      autoLoadEntities: true,
+    TypeOrmModule.forRootAsync({
+      useFactory() {
+        return {
+          type: 'postgres',
+          host: 'postgres',
+          port: 5432,
+          username: 'postgres',
+          password: 'postgres',
+          database: 'postgres',
+          entities: ['dist/**/*.entity{.ts,.js}'],
+          migrations: ['dist/migrations/*{.ts,.js}'],
+          synchronize: false,
+          keepConnectionAlive: false,
+          autoLoadEntities: false,
+          migrationsRun: false,
+          namingStrategy: new SnakeNamingStrategy(),
+          logging: true,
+        };
+      },
+      // async dataSourceFactory(options) {
+      //   if (!options) {
+      //     throw new Error('Invalid options passed');
+      //   }
+      //
+      //   return addTransactionalDataSource(new DataSource(options));
+      // },
     }),
 
     LoggerModule.forRoot({
@@ -52,6 +70,7 @@ import { UploadModule } from './modules/upload/upload.module';
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env'],
+      // load: [ormconfig],
     }),
     AuthModule,
     UserModule,
