@@ -1,11 +1,4 @@
-import {
-  Column,
-  Entity,
-  Index,
-  JoinColumn,
-  ManyToOne,
-  OneToMany,
-} from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 
 import { UseDto } from '../../common/decorators/use-dto.decorators';
 import { AbstractEntity } from '../../common/entites/abstract.entity';

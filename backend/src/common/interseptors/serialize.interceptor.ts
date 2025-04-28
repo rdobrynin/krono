@@ -8,7 +8,7 @@ import { UseInterceptors } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { map } from 'rxjs';
 
-// @ts-ignore
+// @ts-expect-error ignore
 type ClassConstructor = new (...args: any[]) => Record<K, V>;
 
 export function Serialize(dto: ClassConstructor) {

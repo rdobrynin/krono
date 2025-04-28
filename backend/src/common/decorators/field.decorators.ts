@@ -474,7 +474,7 @@ export function PropertyTypeField(
   if (options?.swagger !== false) {
     decorators.push(
       ApiProperty(
-        // @ts-ignore
+        // @ts-expect-error ignore
         { type: String, ...options, isArray: options?.each } || {
             type: Number,
             ...options,

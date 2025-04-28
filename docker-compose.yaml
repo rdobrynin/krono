@@ -13,6 +13,7 @@ services:
     depends_on:
       - postgres
       - redis
+      - localstack
     ports:
       - '9000:9000'
       - '9229:9229'
@@ -94,6 +95,21 @@ services:
       - "8025:8025"
     volumes:
       - ./volumes/mailhog/volume:/maildir
+
+  localstack:
+    container_name: "localstack"
+    image: localstack/localstack
+    ports:
+      - "127.0.0.1:4566:4566"            # LocalStack Gateway
+      - "127.0.0.1:4510-4559:4510-4559"  # external services port range
+    environment:
+      - DEBUG=${DEBUG-}
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "${LOCALSTACK_VOLUME_DIR:-./volume}:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    networks:
+      - app
 
 volumes:
   pgdata:

@@ -8,6 +8,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
 import { MemberModule } from './modules/member/member.module';
 import { MailModule } from './modules/mail/mail.module';
+import { UploadModule } from './modules/upload/upload.module';
 @Module({
   imports: [
     CacheModule.registerAsync({
@@ -56,6 +57,7 @@ import { MailModule } from './modules/mail/mail.module';
     UserModule,
     MemberModule,
     MailModule,
+    UploadModule,
   ],
   controllers: [],
   providers: [],
