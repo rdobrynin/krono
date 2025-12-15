@@ -1,44 +1,79 @@
-import { NestFactory } from '@nestjs/core';
+import { NestFactory, Reflector } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { Transport } from '@nestjs/microservices';
 import { AppModule } from './app.module';
-import { ConfigService } from '@nestjs/config';
-import { ValidationPipe } from '@nestjs/common';
+import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 import RateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { Logger, LoggerErrorInterceptor } from 'nestjs-pino';
-import * as process from 'process';
+import { initializeTransactionalContext } from 'typeorm-transactional';
+// import { patchTypeORMRepositoryWithBaseRepository } from 'typeorm-transactional-cls-hooked';
+//
+// import { initializeTransactionalContext } from 'typeorm-transactional';
+import process from 'process';
+import { QueryFailedFilter } from './common/filters/query-failed.filter';
+import { constraintErrors } from './common/filters/constraint-errors';
+import { UnprocessableEntityFilter } from './common/filters/unprocessable-entity.filter';
+import {SharedModule} from "./modules/shared/shared.module";
+import {ApiConfigService} from "./modules/shared/services/api-config.service";
 
 async function bootstrap() {
+  initializeTransactionalContext();
+  // patchTypeORMRepositoryWithBaseRepository();
   const app = await NestFactory.create(AppModule, {
     cors: true,
     bufferLogs: true,
     logger: ['error', 'warn', 'log'],
   });
 
-  const configService = app.get(ConfigService);
-  app.setGlobalPrefix(`/${configService.get('VERSION')}/api`);
+  app.useGlobalPipes(new ValidationPipe());
 
-  app.useGlobalPipes(new ValidationPipe({ transform: true }));
+  const configService = app.select(SharedModule).get(ApiConfigService);
+
+  if (configService.natsEnabled) {
+    const natsConfig = configService.natsConfig;
+    app.connectMicroservice({
+      transport: Transport.NATS,
+      options: {
+        url: `nats://${natsConfig.host}:${natsConfig.port}`,
+        queue: 'main_service',
+      },
+    });
+
+    await app.startAllMicroservices();
+  }
 
   app.useLogger(app.get(Logger));
-  const logger = app.get(Logger);
+
+  app.useGlobalFilters(
+    new UnprocessableEntityFilter(),
+    new QueryFailedFilter(constraintErrors),
+  );
 
   app.useGlobalInterceptors(new LoggerErrorInterceptor());
+
+  const reflector = app.get(Reflector);
+
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(reflector));
 
   app.use(
     helmet(),
     RateLimit({
-      windowMs: Number(process.env.RATE_LIMIT_WAIT),
+      windowMs: 15 * 60 * 1000,
       limit: Number(process.env.RATE_LIMIT_MAX),
     }),
   );
 
-  // app.useGlobalInterceptors(new LoggerErrorInterceptor());
+  // added via prefix , due to no versionity, otherwise it should be added to swagger config
+  app.setGlobalPrefix('api');
 
   const config = new DocumentBuilder()
-    .setTitle('Time Stack API')
-    .setDescription('Time Stack Scraper API')
-    .setVersion('1.0')
+    .setTitle('Krono')
+    .setDescription('Krono API')
+    .addBearerAuth(
+      { type: 'http', scheme: 'bearer', bearerFormat: 'JWT', in: 'header' },
+      'access-token',
+    )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
@@ -49,16 +84,7 @@ async function bootstrap() {
     },
   });
 
-  SwaggerModule.setup('swagger', app, document);
-
-  const port = configService.get<number>('PORT') || 3000;
-
-  await app.listen(port);
-
-  logger.log(
-    `🚀 Application is running on: http://localhost:${port}/${configService.get(
-      'VERSION',
-    )}/api`,
-  );
+  await app.listen(process.env.PORT ?? 9000);
 }
+
 bootstrap();

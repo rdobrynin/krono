@@ -1,14 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-
+import { AbstractDto } from '../../../common/dto/abstract.dto';
 import { RoleEnum } from '../enums/role.enum';
 import { IUserEntity } from '../interfaces/IUserEntity';
-import { AbstractDto } from '../../../../common/dto/abstract.dto';
 import {
-  ApiEnumProperty,
   BooleanProperty,
-  ObjectPropertyOptional,
-} from '../../../../common/decorators/property.decorators';
-import { MemberDto } from '../../member/dto/member.dto';
+  EnumProperty,
+} from '../../../common/decorators/property.decorators';
+import { BooleanFieldOptional } from '../../../common/decorators/field.decorators';
 
 export class UserDto extends AbstractDto {
   @ApiProperty({ type: String })
@@ -32,17 +30,14 @@ export class UserDto extends AbstractDto {
   @ApiProperty({ nullable: true })
   avatarUrl: null | string;
 
-  @ApiEnumProperty(() => RoleEnum)
+  @EnumProperty(() => RoleEnum)
   role: RoleEnum;
 
   @BooleanProperty()
   isVerified: boolean;
 
-  @BooleanProperty()
-  isSuspended: boolean;
-
-  @ObjectPropertyOptional(() => MemberDto)
-  members?: MemberDto[];
+  @BooleanFieldOptional()
+  isActive?: boolean;
 
   constructor(userEntity: IUserEntity) {
     super(userEntity);
@@ -56,14 +51,11 @@ export class UserDto extends AbstractDto {
         : null;
     this.shortName =
       userEntity.firstName && userEntity.lastName
-        ? `${userEntity.firstName.charAt(0).toUpperCase()}${userEntity.lastName
-            .charAt(0)
-            .toUpperCase()}`
-        : `${userEntity.lastName.charAt(0).toUpperCase()}`;
+        ? `${userEntity.firstName.charAt(0).toUpperCase()}${userEntity.lastName.charAt(0).toUpperCase()}`
+        : `${userEntity.lastName!.charAt(0).toUpperCase()}`;
     this.role = userEntity.role;
     this.avatarUrl = userEntity.avatarUrl;
     this.isVerified = userEntity.isVerified;
-    this.isSuspended = userEntity.isSuspended;
-    this.members = userEntity.members;
+    this.isActive = userEntity.isActive;
   }
 }

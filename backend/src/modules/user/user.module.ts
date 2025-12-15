@@ -1,17 +1,13 @@
-import { forwardRef, Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { Logger } from 'nestjs-pino';
-
-import { MailModule } from '../mail/mail.module';
-import { MailService } from '../mail/mail.service';
-import { UserController } from './user.controller';
-import { User } from './user.entity';
+import { Module } from '@nestjs/common';
 import { UserService } from './user.service';
+import { UserController } from './user.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { User } from './user.entity';
 
 @Module({
-  imports: [forwardRef(() => MailModule), TypeOrmModule.forFeature([User])],
+  imports: [TypeOrmModule.forFeature([User])],
   controllers: [UserController],
-  providers: [UserService, Logger, MailService],
+  providers: [UserService],
   exports: [UserService],
 })
 export class UserModule {}

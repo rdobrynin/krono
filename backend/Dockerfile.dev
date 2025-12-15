@@ -1,0 +1,17 @@
+FROM node:23-alpine AS base
+
+WORKDIR /app
+
+
+COPY package.json yarn-lock.yaml* ./
+
+
+RUN yarn install --frozen-lockfile
+
+
+COPY . .
+
+EXPOSE 9000
+EXPOSE 9229
+
+CMD [ "yarn", "start:dev" ]

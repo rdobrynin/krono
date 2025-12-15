@@ -1,65 +1,53 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { CacheModule } from '@nestjs/cache-manager';
-import * as redisStore from 'cache-manager-redis-store';
-import { LoggerModule } from 'nestjs-pino';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { ConfigModule } from '@nestjs/config';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
+// import { ClsModule } from 'nestjs-cls';
+import { DataSource } from 'typeorm';
+import { addTransactionalDataSource } from 'typeorm-transactional';
+
 import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
-import { MemberModule } from './modules/member/member.module';
-import { MailModule } from './modules/mail/mail.module';
+import {ApiConfigService} from "./modules/shared/services/api-config.service";
+import {SharedModule} from "./modules/shared/shared.module";
+
 @Module({
   imports: [
-    CacheModule.registerAsync({
-      useClass: undefined,
-      useExisting: undefined,
-      isGlobal: true,
-      useFactory: (configService: ConfigService) => ({
-        store: redisStore,
-        port: configService.get<number>('REDIS_PORT'),
-        host: configService.get<string>('REDIS_HOST'),
-        ttl: configService.get<number>('REDIS_TTL'),
+    AuthModule,
+    UserModule,
+    // ClsModule.forRoot({
+    //   global: true,
+    //   middleware: {
+    //     mount: true,
+    //   },
+    // }),
+    ThrottlerModule.forRootAsync({
+      imports: [SharedModule],
+      useFactory: (configService: ApiConfigService) => ({
+        throttlers: [configService.throttlerConfigs],
       }),
-      inject: [ConfigService],
-    }),
-    TypeOrmModule.forRoot({
-      type: 'postgres',
-      host: 'postgres',
-      port: 5432,
-      username: 'postgres',
-      password: 'postgres',
-      database: 'postgres',
-      entities: ['dist/**/modules/**/*.entity.js'],
-      migrations: ['dist/**/migrations/*.js'],
-      synchronize: true,
-      autoLoadEntities: true,
-    }),
-
-    LoggerModule.forRoot({
-      pinoHttp: {
-        customProps: () => ({
-          context: 'HTTP',
-        }),
-        transport: {
-          target: 'pino-pretty',
-          options: {
-            singleLine: true,
-          },
-        },
-      },
+      inject: [ApiConfigService],
     }),
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['.env'],
+      envFilePath: '.env',
     }),
-    AuthModule,
-    UserModule,
-    MemberModule,
-    MailModule,
+    TypeOrmModule.forRootAsync({
+      imports: [SharedModule],
+      useFactory: (configService: ApiConfigService) =>
+          configService.postgresConfig,
+      inject: [ApiConfigService],
+      dataSourceFactory: (options) => {
+        if (!options) {
+          throw new Error('Invalid options passed');
+        }
+
+        return Promise.resolve(
+            addTransactionalDataSource(new DataSource(options)),
+        );
+      },
+    }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  providers: [],
 })
 export class AppModule {}

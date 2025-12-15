@@ -1,12 +1,12 @@
-import { Column, Entity, OneToMany } from 'typeorm';
+import { Column, Entity } from 'typeorm';
 
+import { UseDto } from '../../common/decorators/use-dto.decorators';
+import { AbstractEntity } from '../../common/entites/abstract.entity';
 import { UserDto } from './dto/user.dto';
 import { RoleEnum } from './enums/role.enum';
-import { UseDto } from '../../../common/decorators/use-dto.decorators';
-import { AbstractEntity } from '../../../common/entites/abstract.entity';
-import { Member } from '../member/member.entity';
+import { BooleanFieldOptional } from '../../common/decorators/field.decorators';
 
-@Entity()
+@Entity({ name: 'users' })
 @UseDto(UserDto)
 export class User extends AbstractEntity<UserDto> {
   @Column({ unique: true })
@@ -15,8 +15,8 @@ export class User extends AbstractEntity<UserDto> {
   @Column()
   passwordHash: string;
 
-  @Column({ nullable: true })
-  refreshToken: null | string;
+  @Column({ nullable: true, type: 'varchar' })
+  refreshToken?: null | string;
 
   @Column({ default: null })
   firstName: null | string;
@@ -27,15 +27,15 @@ export class User extends AbstractEntity<UserDto> {
   @Column({ default: null })
   avatarUrl: null | string;
 
+  @Column({ nullable: true, type: 'varchar' })
+  password!: string | null;
+
   @Column({ type: 'boolean', default: false })
   isVerified: boolean;
 
-  @Column({ type: 'boolean', default: false })
-  isSuspended: boolean;
+  @BooleanFieldOptional()
+  isActive?: boolean;
 
   @Column({ type: 'enum', enum: RoleEnum, default: RoleEnum.USER })
   role: RoleEnum;
-
-  @OneToMany(() => Member, (member) => member.user, { eager: true })
-  members?: Member[];
 }

@@ -1,18 +1,20 @@
 services:
   backend:
-    container_name: time-stack-backend
+    container_name: krono-backend
     restart: unless-stopped
     build:
       context: ./backend
       dockerfile: Dockerfile
     env_file: ./backend/.env
     volumes:
-      - ./backend:/usr/src/app
-      - /usr/src/app/node_modules
+      - ./backend:/app
+      - /app/node_modules
     command: yarn start:dev
     depends_on:
-      - postgres
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     ports:
       - '9000:9000'
       - '9229:9229'
@@ -21,16 +23,16 @@ services:
 
   postgres:
     image: postgres:16
-    container_name: time-stack-database
+    container_name: krono-database
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - "5430:5432"
+      - "5432:5432"
     volumes:
-      - ./pgdata:/var/lib/postgresql/data/pgdata
+      - postgres_data:/var/lib/postgresql/data/pgdata
     deploy:
       resources:
         limits:
@@ -53,25 +55,22 @@ services:
       timeout: 10s
       retries: 5
     restart: unless-stopped
-    tty: true
-    stdin_open: true
     networks:
       - app
 
   redis:
-    container_name: time-stack-redis
+    container_name: krono-redis
     image: redis:6.0.9-alpine
-    restart: always # maybe we should change this to not delete the cache
+    restart: always
     ports:
       - '6379:6379'
     volumes:
-      - redis:/data
+      - redis_data:/data
     networks:
       - app
 
   redis-commander:
-    container_name: time-stack-redis-commander
-    hostname: redis-commander
+    container_name: krono-redis-commander
     image: ghcr.io/joeferner/redis-commander:latest
     environment:
       - REDIS_HOSTS=local:redis:6379
@@ -84,7 +83,7 @@ services:
 
   mailhog:
     image: mailhog/mailhog
-    container_name: time-stack-redis-mailhog
+    container_name: krono-mailhog
     restart: always
     command: [ "-storage=maildir", "-maildir-path=/maildir" ]
     networks:
@@ -93,15 +92,16 @@ services:
       - "1025:1025"
       - "8025:8025"
     volumes:
-      - ./volumes/mailhog/volume:/maildir
+      - mailhog_data:/maildir
 
 volumes:
-  pgdata:
+  postgres_data:
     driver: local
-  redis:
+  redis_data:
+    driver: local
+  mailhog_data:
     driver: local
 
 networks:
   app:
     driver: bridge
-

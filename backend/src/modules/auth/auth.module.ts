@@ -1,42 +1,24 @@
-/* eslint-disable @typescript-eslint/require-await */
-import { HttpModule } from '@nestjs/axios';
-import { forwardRef, Module } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
-import { TypeOrmModule } from '@nestjs/typeorm';
-
-import { MailModule } from '../mail/mail.module';
-import { MailService } from '../mail/mail.service';
-import { User } from '../user/user.entity';
-import { UserService } from '../user/user.service';
-import { AuthController } from './auth.controller';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthService } from './auth.service';
-import { JwtStrategy } from './strategy/jwt.strategy';
-import { RefreshTokenStrategy } from './strategy/refreshToken.strategy';
+import { AuthController } from './auth.controller';
+import { JwtStrategy } from './jwt.strategy';
+import { UserModule } from '../user/user.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([User]),
-    forwardRef(() => MailModule),
-    HttpModule,
-    PassportModule.register({ defaultStrategy: 'jwt' }),
+    UserModule,
     JwtModule.registerAsync({
-      useFactory: async (config: ConfigService) => ({
-        secret: config.get('JWT_SECRET'),
-        signOptions: { expiresIn: config.get('JWT_SESSION_TIME') },
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService) => ({
+        secret: configService.get<string>('JWT_SECRET'),
+        signOptions: { expiresIn: '1h' },
       }),
       inject: [ConfigService],
     }),
   ],
+  providers: [AuthService, JwtStrategy],
   controllers: [AuthController],
-  providers: [
-    AuthService,
-    JwtStrategy,
-    UserService,
-    MailService,
-    RefreshTokenStrategy,
-  ],
-  exports: [JwtStrategy, PassportModule, AuthService],
 })
 export class AuthModule {}
